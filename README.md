@@ -1,1 +1,14 @@
 # truth-discovery
+
+I am gonna start drafting my report in the README so that I don't have to leave my IDE when I want to write down report related thoughts.
+
+## What I learned
+- pandas, I have never used this library before
+- academic terms for the things I was doing over the summer
+
+## References
+In addition to the references sent to me, I have also used ChatGPT.
+
+I have used chatgpt to help me figure out where to start, as this project is quite the mindset shift compared to the work I was doing for my internship that this is based off of. Now the goal is no longer to produce results, its to produce findings and evidence of learning.
+
+I have also re-enabled AI based autocomplete in my IDE, as this is how I normally code (some of the very first code I wrote was in the PyCharm IDE, and I have always had AI autocomplete turned on). I think this feature will be especially helpful, as I have to use pandas for the first time for this project. The LLM based autocomplete is usually, but not always correct, so using it will be a good learning opportunity. If it suggests something I am completely unfamiliar with, I will be forced to look into what it is suggesting, and see why that works (or maybe doesn't work). If it does suggest something I am familiar with, it will be practice in reinforcing my skills, as I will either say "yes that is what I meant to use" or "no, that's not what I want: here's how its wrong and here's how I need to change it". I think this is an effective way to learn a new library, as you get introduced to new functions in the exact moments they are (most likely) relevant. This means I will better remember what functions are helpful in what use cases and the nuances of how the function works.
