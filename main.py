@@ -1,18 +1,16 @@
 from pathlib import Path
+from data import import_datasets as imdt
 
 def main():
-    from data import import_datasets as impdata
+    rte_data = imdt.load_rte_data(Path("data/raw/rte_data"))
 
-    clean_flight_data = impdata.load_flight_data(Path("data/raw/clean_flight"))
-    gold_standard_flight_data = impdata.load_flight_data(Path("data/raw/flight_truth"), True)
+    print("Ten randomly sampled rows of RTE data:")
+    print(rte_data.sample(10).to_string())
 
-    print("Ten randomly sampled rows of clean flight data:")
-    print(clean_flight_data.sample(10).to_string())
-    print("-----")
+    print("Number of unique annotators in dataset:", rte_data[imdt.RTEData.ANNOTATOR].nunique())
+    print("Number of unique items in dataset:", rte_data[imdt.RTEData.ITEM].nunique())
 
-    print("Ten randomly sampled rows of gold standard flight data:")
-    print(gold_standard_flight_data.sample(10).to_string())
-    print("-----")
+
 
 
 if __name__ == "__main__":

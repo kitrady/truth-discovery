@@ -13,6 +13,16 @@ I have used chatgpt to help me figure out where to start, as this project is qui
 
 I have also re-enabled AI based autocomplete in my IDE, as this is how I normally code (some of the very first code I wrote was in the PyCharm IDE, and I have always had AI autocomplete turned on). I think this feature will be especially helpful, as I have to use pandas for the first time for this project. The LLM based autocomplete is usually, but not always correct, so using it will be a good learning opportunity. If it suggests something I am completely unfamiliar with, I will be forced to look into what it is suggesting, and see why that works (or maybe doesn't work). If it does suggest something I am familiar with, it will be practice in reinforcing my skills, as I will either say "yes that is what I meant to use" or "no, that's not what I want: here's how its wrong and here's how I need to change it". I think this is an effective way to learn a new library, as you get introduced to new functions in the exact moments they are (most likely) relevant. This means I will better remember what functions are helpful in what use cases and the nuances of how the function works.
 
+potential data sets
+- https://slpl.science.uva.nl/CollectiveAnnotation/Data/readme.txt
+- https://www.lunadong.com/fusionDataSets.htm
+- https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/BPCDH5
+
+papers
+- https://arxiv.org/pdf/1503.00303
+- https://dl.acm.org/doi/pdf/10.1145/3397271.3401112
+- https://aclanthology.org/D08-1027.pdf
+
 other sources
 - https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html
 - https://www.geeksforgeeks.org/python/enum-in-python/

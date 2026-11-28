@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 import pandas as pd
 
-class FlightData(Enum):
+class FlightData(StrEnum):
     SOURCE = "source"
     FLIGHT_NUM = "flight#"
     SCHEDULED_DEPARTURE = "scheduled departure"
@@ -32,3 +32,18 @@ def load_flight_data(raw_data_dir, is_gold_standard=False):
         flight_dataframes.append(data)
 
     return pd.concat(flight_dataframes)
+
+class RTEData(StrEnum):
+    ANNOTATOR = "Annotator"
+    ITEM = "Item"
+    CATEGORY = "Category"
+    GOLD = "Gold"
+
+def load_rte_data(raw_data_dir):
+    rte_dataframes = []
+
+    for file in raw_data_dir.rglob("*.csv"):
+        data = pd.read_csv(file, sep=',', header=0)
+        rte_dataframes.append(data)
+
+    return pd.concat(rte_dataframes)
