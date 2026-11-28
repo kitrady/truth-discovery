@@ -1,5 +1,6 @@
 from enum import StrEnum
 import pandas as pd
+from pathlib import Path
 
 class FlightData(StrEnum):
     SOURCE = "source"
@@ -11,7 +12,8 @@ class FlightData(StrEnum):
     ACTUAL_ARRIVAL = "actual arrival"
     ARRIVAL_GATE = "arrival gate"
 
-def load_flight_data(raw_data_dir, is_gold_standard=False):
+
+def load_flight_data(raw_data_dir: Path, is_gold_standard: bool=False) -> pd.DataFrame:
     flight_dataframes = []
 
     for file in raw_data_dir.rglob("*.txt"):
@@ -33,13 +35,15 @@ def load_flight_data(raw_data_dir, is_gold_standard=False):
 
     return pd.concat(flight_dataframes)
 
+
 class RTEData(StrEnum):
     ANNOTATOR = "Annotator"
     ITEM = "Item"
     CATEGORY = "Category"
     GOLD = "Gold"
 
-def load_rte_data(raw_data_dir):
+
+def load_rte_data(raw_data_dir: Path) -> pd.DataFrame:
     rte_dataframes = []
 
     for file in raw_data_dir.rglob("*.csv"):
