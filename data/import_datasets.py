@@ -44,10 +44,5 @@ class RTEData(StrEnum):
 
 
 def load_rte_data(raw_data_dir: Path) -> pd.DataFrame:
-    rte_dataframes = []
-
-    for file in raw_data_dir.rglob("*.csv"):
-        data = pd.read_csv(file, sep=',', header=0)
-        rte_dataframes.append(data)
-
-    return pd.concat(rte_dataframes)
+    file = next(raw_data_dir.rglob("*.csv"))
+    return pd.read_csv(file, sep=',', header=0)

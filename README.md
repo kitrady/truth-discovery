@@ -2,9 +2,19 @@
 
 I am gonna start drafting my report in the README so that I don't have to leave my IDE when I want to write down report related thoughts.
 
+## Findings
+
+Appproach 1: just set missing values to neutral
+
+I messed this up at first because I thought the input values would work if they were still on original 0 to 1 scale and 0.5 was neutral. That's not how the math works. Despite this, I still had 88.75% accuracy when training and testing on all the data. The accuracy of the non-experts, when you just take the majority answer (according to the paper) is 89.7%. So pretty good for messing it up so badly.
+
+I realized my mistake and corrected it. 0 is now neutral. Now I have 94.5% accuracy. This beats the 89.7% of the raw data. However, the authors of the paper achieved 93% accuracy with their method, and they used 20-fold cross validation.
+
 ## What I learned
 - pandas, I have never used this library before
 - academic terms for the things I was doing over the summer
+- log reg in more detail
+- how to work with datasets and how to read papers and stuff
 
 ## References
 In addition to the references sent to me, I have also used ChatGPT.

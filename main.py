@@ -1,7 +1,8 @@
 import numpy as np
 from pathlib import Path
 from data.import_datasets import load_rte_data, RTEData
-from data.reshape_data import convert_rte_dataframe_to_ndarray
+from data.reshape_data import convert_rte_dataframe_to_ndarray, convert_rte_input_to_neg_to_pos_scale, \
+    convert_rte_input_neutrals_to_zero
 from logistic_regression import LogisticRegression
 from sklearn.metrics import accuracy_score
 
@@ -30,8 +31,8 @@ def main():
 
     # Using ML models
     rte_input, rte_labels = convert_rte_dataframe_to_ndarray(rte_data)
-    rte_input_neutral = rte_input.copy()
-    rte_input_neutral[np.isnan(rte_input_neutral)] = 0.5
+    rte_input = convert_rte_input_to_neg_to_pos_scale(rte_input)
+    rte_input_neutral = convert_rte_input_neutrals_to_zero(rte_input)
     max_iter = 1000
 
     model = LogisticRegression(max_iter=max_iter, learning_rate=1e-1)
