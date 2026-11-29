@@ -1,8 +1,11 @@
-import numpy as np
 from pathlib import Path
-from data.import_datasets import load_rte_data, RTEData
+
+import numpy as np
+
+from data.import_datasets import load_rte_data
 from data.reshape_data import convert_rte_dataframe_to_ndarray, convert_rte_input_to_neg_to_pos_scale, \
     convert_rte_input_neutrals_to_zero
+from data_helpers import calc_dataset_stats, calc_dataset_baseline_accuracy, cross_validation
 from logistic_regression import LogisticRegression
 from sklearn.metrics import accuracy_score
 
@@ -10,36 +13,48 @@ from sklearn.metrics import accuracy_score
 def main():
     # Exploring dataset
     rte_data = load_rte_data(Path("data/raw/rte_data"))
-
-    print("Ten randomly sampled rows of RTE data:")
-    print(rte_data.sample(10).to_string())
-
-    print("Number of unique annotators in dataset:", rte_data[RTEData.ANNOTATOR].nunique())
-    print("Number of unique items in dataset:", rte_data[RTEData.ITEM].nunique())
-
-    groups_by_item = rte_data.groupby(RTEData.ITEM)
-
-    annotator_count_by_item = {}
-
-    for item_name, group_dfs in groups_by_item:
-        annotator_count_by_item[item_name] = group_dfs[RTEData.ANNOTATOR].nunique()
-
-    print("Average number of annotators per item:", sum(annotator_count_by_item.values()) / len(annotator_count_by_item.values()))
-
-    print("-----")
-
+    print(calc_dataset_stats(rte_data))
 
     # Using ML models
+    max_iter = 1000
+    learning_rate = 0.3
+
     rte_input, rte_labels = convert_rte_dataframe_to_ndarray(rte_data)
     rte_input = convert_rte_input_to_neg_to_pos_scale(rte_input)
     rte_input_neutral = convert_rte_input_neutrals_to_zero(rte_input)
-    max_iter = 1000
 
-    model = LogisticRegression(max_iter=max_iter, learning_rate=1e-1)
+    baseline_accuracy = calc_dataset_baseline_accuracy(rte_input_neutral, rte_labels)
+    print("Baseline accuracy:", baseline_accuracy)
+
+    cross_validation_groups = cross_validation(rte_input_neutral, rte_labels, 20)
+
+    model = LogisticRegression(max_iter=max_iter, learning_rate=learning_rate)
+
     num_iter_to_converge = model.fit(rte_input_neutral, rte_labels)
     rte_labels_hat = model.predict(rte_input_neutral)
-    accuracy = accuracy_score(rte_labels, rte_labels_hat)
-    print("Log reg accuracy (set neutral to constant approach):", accuracy)
+    training_accuracy = accuracy_score(rte_labels, rte_labels_hat)
+    print("Log reg accuracy (set neutral to constant approach):", training_accuracy)
+    print("Used max iters:", num_iter_to_converge == max_iter)
+
+    accuracies = []
+
+    for split in cross_validation_groups:
+        train_features, train_labels, test_features, test_labels = split
+        num_iter = model.fit(train_features, train_labels)
+        labels_hat = model.predict(test_features)
+        accuracies.append(accuracy_score(test_labels, labels_hat))
+
+    print("20 fold cross validation accuracy:", sum(accuracies) / len(accuracies))
+
+"""
+TODO
+- add doc strings and stuff
+- generally clean up repo
+- update and complete all readmes
+- write the report
+- complete references for report
+- double check report meets all requirements
+"""
 
 
 if __name__ == "__main__":
