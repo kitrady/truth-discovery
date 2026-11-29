@@ -2,7 +2,7 @@ import numpy as np
 import warnings
 
 """
-Origin: Kit Rady's CS 349 homework 2 repo
+Origin: Kit Rady's CS 349 homework 2 implementation
 
 Edits may have been made to adapt this logistic regression implementation to suit the needs of this project.
 """
