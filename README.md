@@ -17,7 +17,7 @@ To form the input data for logistic regression, I considered each item to be a d
 
 ## The Results
 
-The repo performs two rounds of training when run: one round on the whole data set, and one round of 20-fold cross validation. For detailed analysis of results, see the PDF of this project's final report at file path (because hopefully I remember to put the final report in here). In summary, the logistic regression outperforms the "wisdom of the crowd" given by the annotators in the data set, and is on par with the performance achieved by Snow et al. in their paper *Cheap and Fast — But is it Good? Evaluating Non-Expert Annotations for Natural Language Tasks* (2008). I would consider this a successful proof of concept for a potential alternate version of the system I produced for Verifact Markets.
+The repo performs two rounds of training when run: one round on the whole data set, and one round of 20-fold cross validation. For detailed analysis of results, see the PDF of this project's final report at `~/kit_rady_cs_349_final_project_report.pdf`. In summary, the logistic regression outperforms the "wisdom of the crowd" given by the annotators in the data set, and is on par with the performance achieved by Snow et al. in their paper *Cheap and Fast — But is it Good? Evaluating Non-Expert Annotations for Natural Language Tasks* (2008). I would consider this a successful proof of concept for a potential alternate version of the system I produced for Verifact Markets.
 
 ## Using This Repo
 

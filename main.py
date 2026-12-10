@@ -43,14 +43,6 @@ def main():
 
     print("Accuracy of 20-fold cross validation:", sum(accuracies) / len(accuracies))
 
-"""
-TODO
-- update and complete all readmes
-- write the report
-- complete references for report
-- double check report meets all requirements
-"""
-
 
 if __name__ == "__main__":
     main()

@@ -49,7 +49,7 @@ def calc_dataset_baseline_accuracy(rte_input: np.ndarray, rte_labels: np.ndarray
     """
     avg_answers = np.sum(rte_input, axis=1, keepdims=True) / rte_input.shape[1]
     avg_answers[avg_answers > 0] = 1
-    avg_answers[avg_answers <= 0] = 0 # this is the tiebreaking direction my code uses
+    avg_answers[avg_answers <= 0] = 0 # this is the tiebreaking direction my log reg code uses
     return np.sum(avg_answers == rte_labels) / len(rte_labels)
 
 def cross_validation(features, labels, n_folds):
